@@ -1,33 +1,34 @@
 {
   "name": "github-action-slack-notify-build",
   "version": "1.6.0",
+  "type": "module",
   "main": "index.js",
   "license": "Apache-2.0",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "build": "ncc build index.js",
-    "test": "jest"
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "prepare": "husky"
   },
   "dependencies": {
-    "@actions/core": "^1.2.6",
-    "@actions/github": "^1.1.0",
-    "@slack/web-api": "^5.3.0"
+    "@actions/core": "^3.0.1",
+    "@actions/github": "^9.1.1",
+    "@slack/web-api": "^8.5.0"
   },
   "devDependencies": {
-    "@babel/core": "^7.6.4",
-    "@babel/preset-env": "^7.6.3",
-    "@semantic-release/changelog": "^5.0.1",
-    "@semantic-release/git": "^9.0.0",
-    "@zeit/ncc": "^0.20.5",
-    "babel-jest": "^24.9.0",
-    "husky": "^3.0.9",
-    "jest": "^24.9.0",
-    "prettier": "^1.18.2",
-    "pretty-quick": "^2.0.0"
+    "@semantic-release/changelog": "^7.0.0",
+    "@semantic-release/git": "^11.0.1",
+    "@vercel/ncc": "^0.45.0",
+    "husky": "^9.1.7",
+    "jest": "^30.5.2",
+    "prettier": "^3.10.1",
+    "pretty-quick": "^4.2.2",
+    "semantic-release": "^25.0.9"
   },
-  "husky": {
-    "hooks": {
-      "pre-commit": "pretty-quick --staged"
-    }
+  "jest": {
+    "transform": {}
   },
   "release": {
     "plugins": [

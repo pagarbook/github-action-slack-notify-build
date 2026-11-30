@@ -1,8 +1,6 @@
-const { context } = require('@actions/github');
-
-function buildSlackAttachments({ status, color, github }) {
+export function buildSlackAttachments({ status, color, github }) {
   const { payload, ref, workflow, eventName } = github.context;
-  const { owner, repo } = context.repo;
+  const { owner, repo } = github.context.repo;
   const event = eventName;
   const branch = event === 'pull_request' ? payload.pull_request.head.ref : ref.replace('refs/heads/', '');
 
@@ -55,10 +53,6 @@ function buildSlackAttachments({ status, color, github }) {
   ];
 }
 
-module.exports.buildSlackAttachments = buildSlackAttachments;
-
-function formatChannelName(channel) {
+export function formatChannelName(channel) {
   return channel.replace(/[#@]/g, '');
 }
-
-module.exports.formatChannelName = formatChannelName;
