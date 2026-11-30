@@ -1,3 +1,8 @@
+const repo = {
+  owner: 'voxmedia',
+  repo: 'github-action-slack-notify-build',
+};
+
 const repository = {
   name: 'github-action-slack-notify-build',
   owner: {
@@ -10,6 +15,7 @@ export const GITHUB_PUSH_EVENT = {
     payload: {
       repository,
     },
+    repo,
     ref: 'refs/heads/my-branch',
     workflow: 'CI',
     eventName: 'push',
@@ -30,6 +36,7 @@ export const GITHUB_PR_EVENT = {
         },
       },
     },
+    repo,
     workflow: 'CI',
     eventName: 'pull_request',
     sha: 'abc123',
